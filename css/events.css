@@ -116,3 +116,21 @@
 .swim-perks { list-style: none; padding: 0; margin: 1.2em 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .swim-perks li { background: var(--paper); border: 1px solid rgba(0,127,201,.25); color: var(--night); font-weight: 600; font-size: var(--step--1); padding: 7px 14px 7px 32px; border-radius: 999px; position: relative; }
 .swim-perks li::before { content: ""; position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%230A1A2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+
+/* Thanksgiving programs */
+.tg { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(24px, 4vw, 48px); align-items: stretch;
+  background: linear-gradient(135deg, #FFF6EB, #FFE2BD); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 36px); margin-bottom: clamp(40px, 6vw, 72px); }
+.tg-photo { border-radius: 22px; min-height: 320px; background: center / cover no-repeat; box-shadow: 0 24px 50px -24px rgba(120, 60, 0, .55); }
+.tg-copy h2 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "wdth" 78; color: var(--sun-deep); margin-bottom: .2em; }
+.tg-lede { font-size: var(--step-1); line-height: 1.45; max-width: 44ch; }
+.tg-days { display: grid; gap: 12px; margin-top: 1.2em; }
+.tg-day { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; background: var(--paper); border-radius: 16px; padding: 14px 16px; }
+.tg-date { margin: 0; width: 64px; text-align: center; background: var(--night); color: #fff; border-radius: 12px; padding: 8px 4px; }
+.tg-date b { display: block; font: 800 1.15rem/1 var(--display); color: var(--gold); }
+.tg-day .tg-date span { display: block; font-size: .8rem; margin-top: 4px; color: #fff; }
+.tg-day h3 { font-size: var(--step-1); font-weight: 750; margin-bottom: 4px; }
+.tg-day p { margin: 0 0 4px; color: var(--ink-soft); font-size: var(--step--1); }
+.tg-place { font-weight: 600; }
+.tg .swim-perks li { border-color: rgba(224,110,0,.3); }
+.tg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
+@media (max-width: 860px) { .tg { grid-template-columns: 1fr; } .tg-photo { min-height: 220px; } }

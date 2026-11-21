@@ -11,6 +11,26 @@ window.YOT = window.YOT || {};
 
 YOT.programs = [
   {
+    id: "thanksgiving",
+    name: "Thanksgiving programs",
+    tagline: "Chess tournament and bowling for boys 12–18 · Nov 26–27",
+    accent: "sun",
+    photo: "img_1980",
+    photos: ["img_1769", "chess-kids", "img_1979"],
+    cta: { href: "join.html?role=thanksgiving#signup", label: "Register for Thanksgiving" },
+    about: [
+      "Two days of games, friendship and good food over the Thanksgiving break, for boys ages 12 to 18.",
+      "On Thursday we hold a chess tournament with prizes for the winners. On Friday we go bowling at Colonial Lanes, then head back to the RIVA center for words of wisdom from Dr. Haitham Osman. Meals are provided both days.",
+    ],
+    looksLike: [
+      "Thursday, Nov 26 · 1:00–7:00 pm: chess tournament with prizes for the winners",
+      "Friday, Nov 27 · 1:00–3:00 pm: bowling at Colonial Lanes, 2253 Old Hwy 218 S",
+      "Friday, Nov 27 · 3:30–5:30 pm: words of wisdom with Dr. Haitham Osman at the RIVA center, 1556 S 1st Ave #C",
+      "Meals provided both days",
+      "Boys ages 12–18 · parents are welcome to volunteer and to donate toward costs",
+    ],
+  },
+  {
     id: "swimming",
     name: "Swimming with the Iowa City Eels",
     tagline: "Swim lessons for boys and girls ages 10–18",

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=20261130">
-  <link rel="stylesheet" href="css/join.css?v=20261130">
+  <link rel="stylesheet" href="css/base.css?v=20261201">
+  <link rel="stylesheet" href="css/join.css?v=20261201">
 </head>
 <body data-page="join">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,10 @@
           <h2 id="join-title">Come be part of tomorrow.</h2>
           <p>Pick the option that fits you. We'll reach out before the next event.</p>
           <div class="paths" role="tablist" aria-label="How do you want to get involved?">
-            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Swimming registration">
+            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Thanksgiving programs">
+              <strong>Thanksgiving programs <em class="path-badge">Open now</em></strong><span>Chess on Thu 11/26, bowling and words of wisdom on Fri 11/27. Boys 12–18.</span>
+            </button>
+            <button role="tab" class="path" aria-selected="false" data-role="Swimming registration">
               <strong>Register for swimming <em class="path-badge">Open now</em></strong><span>Swim lessons with the Iowa City Eels for boys and girls ages 10–18.</span>
             </button>
             <!-- PAUSED options: remove "hidden" from a button below to bring it back. -->
@@ -55,24 +58,25 @@
           </div>
         </div>
         <form class="join-form" id="join-form" novalidate>
-          <h3 id="form-title">Register for swimming</h3>
-          <input type="hidden" name="role" id="role" value="Swimming registration">
+          <h3 id="form-title">Register for Thanksgiving</h3>
+          <input type="hidden" name="role" id="role" value="Thanksgiving programs">
           <!-- Spam trap: real people never see or fill this field -->
           <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
 
+          <p class="form-note" data-for="tg">For boys ages 12–18. A parent or guardian should fill this in. Meals are provided both days. See <a href="events.html#thanksgiving">times and places</a>.</p>
           <p class="form-note" data-for="swim">With the Iowa City Eels swim club. A parent or guardian should fill this in. See <a href="events.html#swimming">groups, fees and requirements</a>.</p>
 
-          <!-- data-swim: the label text shown when "Register for swimming" is picked -->
-          <label><span data-swim="Swimmer's full name">Full name</span><input name="name" autocomplete="name" required></label>
+          <!-- data-swim / data-tg: the label text shown when that option is picked -->
+          <label><span data-swim="Swimmer's full name" data-tg="Youth's full name">Full name</span><input name="name" autocomplete="name" required></label>
           <div class="row">
-            <label><span data-swim="Parent's email">Email</span><input name="email" type="email" autocomplete="email" required></label>
-            <label><span data-swim="Parent's phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+            <label><span data-swim="Parent's email" data-tg="Parent's email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-swim="Parent's phone" data-tg="Parent's phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
           </div>
 
           <p class="form-note" data-for="youthvol">We keep track of your hours and give you a signed certificate you can use for high school service hours and college applications.</p>
 
-          <div class="row" data-for="youth youthvol swim">
-            <label><span data-swim="Swimmer's age (10–18)">Age</span><input name="age" id="age" type="number" min="5" max="25" inputmode="numeric" required></label>
+          <div class="row" data-for="youth youthvol swim tg">
+            <label><span data-swim="Swimmer's age (10–18)" data-tg="Age (12–18)">Age</span><input name="age" id="age" type="number" min="5" max="25" inputmode="numeric" required></label>
             <label>Parent or guardian name<input name="guardian_name" required></label>
           </div>
           <label data-for="youth youthvol">Parent or guardian phone<input name="guardian_phone" type="tel" required></label>
@@ -85,6 +89,13 @@
             </select>
           </label>
           <p class="form-note" data-for="swim">No need to pick a group: the Iowa City Eels place each swimmer in a group after a tryout.</p>
+
+          <fieldset class="interests" data-for="tg" id="tg-days">
+            <legend>Which days? <span class="opt">(pick one or both)</span></legend>
+            <label><input type="checkbox" name="tg_days" value="Thu 11/26 chess tournament">Thu 11/26 · Chess, 1–7 pm</label>
+            <label><input type="checkbox" name="tg_days" value="Fri 11/27 bowling + words of wisdom">Fri 11/27 · Bowling + wisdom words, 1–5:30 pm</label>
+          </fieldset>
+          <label class="check" data-for="tg"><input type="checkbox" name="tg_volunteer" value="Yes">I'd like to volunteer as a parent (driving, serving meals or helping supervise).</label>
 
           <label data-for="parent">Children's names and ages<input name="children" placeholder="e.g. Amir 12, Sara 14" required></label>
 
@@ -99,6 +110,7 @@
           <label><span>Message <span class="opt">(optional)</span></span><textarea name="message" id="message" rows="3" placeholder="Questions, allergies, anything we should know…"></textarea></label>
 
           <label class="check" data-for="youth youthvol"><input type="checkbox" name="guardian_ok" value="Yes" required>My parent or guardian knows I'm signing up.</label>
+          <label class="check" data-for="tg"><input type="checkbox" name="tg_ok" value="Yes" required>I'm the parent or guardian and I give permission for my son to take part.</label>
           <label class="check" data-for="swim"><input type="checkbox" name="swim_ok" value="Yes" required>I understand the $35 yearly liability insurance, the monthly fee for the group the club places my swimmer in after the tryout, that my swimmer needs fins ($10–12), and that SafeSport training is required for parents and swimmers 12 and older.</label>
 
           <button class="btn btn-sun" type="submit">Send sign-up</button>
@@ -173,9 +185,9 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="js/data/programs.js?v=20261130"></script>
-  <script src="js/data/ideas.js?v=20261130"></script>
-  <script src="js/site.js?v=20261130"></script>
-  <script src="js/join.js?v=20261130"></script>
+  <script src="js/data/programs.js?v=20261201"></script>
+  <script src="js/data/ideas.js?v=20261201"></script>
+  <script src="js/site.js?v=20261201"></script>
+  <script src="js/join.js?v=20261201"></script>
 </body>
 </html>

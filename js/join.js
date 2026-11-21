@@ -1,6 +1,6 @@
 // Get involved page: sign-up form that saves to a Google Sheet.
 // Links can pre-fill the form:
-//   join.html?role=volunteer          → picks "I want to help" (swimming | youth | youth-volunteer | parent | volunteer)
+//   join.html?role=volunteer          → picks "I want to help" (thanksgiving | swimming | youth | youth-volunteer | parent | volunteer)
 //   join.html?interest=chess          → ticks a program (ids from js/data/programs.js)
 //   join.html?ideas=drop-in,council   → lists "Coming next" picks in the suggestion box
 // A role whose option is paused (hidden in join.html) is ignored, so the form stays on swimming.
@@ -18,6 +18,7 @@ $("#interests").insertAdjacentHTML(
 
 /* Get involved: role tabs + form */
 const roleTitles = {
+  "Thanksgiving programs": "Register for Thanksgiving",
   "Swimming registration": "Register for swimming",
   "Youth member": "Sign up as a youth member",
   "Youth volunteer": "Sign up as a youth volunteer",
@@ -42,20 +43,21 @@ const submitBtn = $("button[type=submit]", form);
 
 // Show only the fields that fit the selected role; hidden fields are disabled so they're skipped.
 function syncRoleFields() {
-  const key = { "Swimming registration": "swim", "Youth member": "youth", "Youth volunteer": "youthvol", Parent: "parent", "Volunteer or mentor": "volunteer" }[$("#role").value];
+  const key = { "Thanksgiving programs": "tg", "Swimming registration": "swim", "Youth member": "youth", "Youth volunteer": "youthvol", Parent: "parent", "Volunteer or mentor": "volunteer" }[$("#role").value];
   $$("[data-for]", form).forEach((el) => {
     const on = el.dataset.for.split(" ").includes(key);
     el.hidden = !on;
     $$("input, textarea, select", el).forEach((i) => (i.disabled = !on));
     if (el.matches("input, textarea, select")) el.disabled = !on;
   });
-  // Swimming registration is filled in by a parent, about the swimmer, for ages 10–18.
+  // Swimming (ages 10–18) and Thanksgiving (ages 12–18) are filled in by a parent, about the child.
   $$("[data-swim]", form).forEach((s) => {
     if (!s.dataset.default) s.dataset.default = s.textContent;
-    s.textContent = key === "swim" ? s.dataset.swim : s.dataset.default;
+    s.textContent = s.dataset[key] || s.dataset.default;
   });
-  $("#age").min = key === "swim" ? 10 : 5;
-  $("#age").max = key === "swim" ? 18 : 25;
+  const ages = { swim: [10, 18], tg: [12, 18] }[key] || [5, 25];
+  $("#age").min = ages[0];
+  $("#age").max = ages[1];
 }
 $$(".path").forEach((p) => p.addEventListener("click", syncRoleFields));
 syncRoleFields();
@@ -74,6 +76,12 @@ function validate() {
     if (el.type === "checkbox") el.closest("label").setAttribute("aria-invalid", bad);
     if (bad && !first) first = el;
   });
+  // Thanksgiving: at least one day must be picked.
+  const days = $$("[name=tg_days]", form);
+  const noDay = !days[0].disabled && !days.some((d) => d.checked);
+  $("#tg-days").setAttribute("aria-invalid", noDay);
+  // Report whichever problem comes first on the form.
+  if (noDay && (!first || days[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) first = days[0];
   return first;
 }
 
@@ -82,7 +90,13 @@ form.addEventListener("submit", async (e) => {
   const bad = validate();
   if (bad) {
     setStatus(
-      bad.name === "swim_ok"
+      bad.name === "tg_days"
+        ? "Pick at least one day."
+        : bad.name === "tg_ok"
+        ? "Check the box to give permission as the parent or guardian."
+        : bad.name === "age" && $("#role").value === "Thanksgiving programs" && bad.value
+        ? "The Thanksgiving programs are for ages 12 to 18."
+        : bad.name === "swim_ok"
         ? "Check the box to confirm you understand the swimming fees and requirements."
         : bad.type === "checkbox"
         ? "Check the box to confirm a parent or guardian knows you're signing up."
@@ -107,6 +121,13 @@ form.addEventListener("submit", async (e) => {
     data.delete("swim_gender");
     data.delete("swim_ok");
   }
+  // Thanksgiving: the days, the parent's volunteer offer and the permission go in existing sheet columns.
+  if (data.get("role") === "Thanksgiving programs") {
+    data.set("interests", "Thanksgiving: " + data.getAll("tg_days").join(" + "));
+    data.set("help", data.get("tg_volunteer") ? "Parent can volunteer" : "");
+    data.set("guardian_ok", "Parent gave permission");
+    ["tg_days", "tg_volunteer", "tg_ok"].forEach((k) => data.delete(k));
+  }
   data.delete("website");
 
   submitBtn.disabled = true;
@@ -124,7 +145,9 @@ form.addEventListener("submit", async (e) => {
     // The sheet answered but couldn't save: show its reason so it can be fixed.
     if (json.result !== "success") throw new Error(`The sign-up sheet couldn't save this: ${json.error || "unknown error"}`);
     setStatus(
-      data.get("role") === "Swimming registration"
+      data.get("role") === "Thanksgiving programs"
+        ? `Thanks! ${data.get("name").split(" ")[0]} is registered for the Thanksgiving programs. See you there!`
+        : data.get("role") === "Swimming registration"
         ? `Thanks! ${data.get("name").split(" ")[0]} is registered for swimming. We'll contact you about the tryout and next steps with the Iowa City Eels.`
         : `Thanks, ${data.get("name").split(" ")[0]}! You're signed up — we'll reach out before the next event.`,
       "ok"
