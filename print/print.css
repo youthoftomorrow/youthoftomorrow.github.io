@@ -250,7 +250,7 @@ html[lang="ar"] .ways b { font-family: "Tajawal", sans-serif; font-weight: 800; 
 
 /* ================= THANKSGIVING FLYER (8.5 × 11 in) ================= */
 .tflyer { page: flyer; width: 8.5in; height: 11in; overflow: hidden; background: #FFF9F1; display: flex; flex-direction: column; }
-.tf-hero { position: relative; height: 3.3in; flex: none; background: var(--night) center 40% / cover no-repeat; overflow: hidden; }
+.tf-hero { position: relative; height: 2.45in; flex: none; background: var(--night) center 40% / cover no-repeat; overflow: hidden; }
 .tf-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,26,47,.1) 15%, rgba(10,26,47,.93) 100%); }
 .tf-hero .copy { position: absolute; z-index: 1; inset-inline: .45in; bottom: .26in; color: #fff; }
 .tf-hero .kicker { font: 700 11pt/1 var(--body); color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin: .12in 0 .04in; }
@@ -261,7 +261,7 @@ html[lang="ar"] .tf-hero h2 { font-size: 34pt; }
 .tf-leaf { position: absolute; z-index: 1; inset-inline-end: .4in; top: .3in; width: 1.2in; height: 1.2in; border-radius: 50%; background: radial-gradient(circle at 40% 40%, var(--gold), var(--sun) 72%); display: grid; place-items: center; color: var(--night); text-align: center; font: 800 10pt/1.15 var(--display); box-shadow: 0 0 0 8px rgba(255,200,69,.25); }
 html[lang="ar"] .tf-leaf { font-family: "Tajawal", sans-serif; font-size: 11pt; }
 .tf-leaf b { display: block; font-size: 22pt; line-height: 1; }
-.tf-days { display: grid; grid-template-columns: 1fr 1fr; gap: .18in; padding: .26in .45in 0; }
+.tf-days { display: grid; grid-template-columns: 1fr 1fr; gap: .18in; padding: .2in .45in 0; }
 .tf-day { background: #fff; border-radius: 16px; padding: .18in .2in; border-top: 6px solid var(--sky); box-shadow: 0 14px 30px -22px rgba(10,26,47,.55); display: flex; flex-direction: column; }
 .tf-day.fri { border-top-color: var(--sun); }
 .tf-day .when { display: flex; align-items: center; gap: .12in; margin-bottom: .1in; }
@@ -275,12 +275,17 @@ html[lang="ar"] .tf-day .cal b { font-family: "Tajawal", sans-serif; font-size: 
 html[lang="ar"] .tf-slot .time { font-family: "Tajawal", sans-serif; font-weight: 800; }
 .tf-slot p { font-size: 10pt; color: var(--ink); margin-top: 2px; }
 .tf-slot small { display: block; font-size: 8.8pt; color: var(--ink-soft); margin-top: 2px; }
-.tf-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: .14in; padding: .22in .45in 0; }
+.tf-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: .14in; padding: .16in .45in .18in; }
 .tf-perks > div { border-radius: 14px; padding: .14in .16in; background: #fff; border: 2px solid rgba(255,143,16,.35); }
 .tf-perks > div:nth-child(2) { border-color: rgba(0,127,201,.3); }
 .tf-perks b { display: block; font: 700 11pt/1.25 var(--display); color: var(--night); margin-bottom: 3px; }
 html[lang="ar"] .tf-perks b { font-family: "Tajawal", sans-serif; font-weight: 800; }
 .tf-perks p { font-size: 9pt; color: var(--ink-soft); line-height: 1.4; }
-.tf-who { margin: .22in .45in 0; text-align: center; font: 700 12pt/1.3 var(--display); color: var(--night); background: var(--gold); border-radius: 99px; padding: .1in .2in; }
+.tf-who { margin: .16in .45in 0; text-align: center; font: 700 12pt/1.3 var(--display); color: var(--night); background: var(--gold); border-radius: 99px; padding: .1in .2in; }
 html[lang="ar"] .tf-who { font-family: "Tajawal", sans-serif; font-weight: 800; }
 .tflyer .fl-foot { margin-top: auto; grid-template-columns: auto 1.1fr 1fr; }
+
+/* Thanksgiving: drop-off / pick-up box at the bottom of each day */
+.tf-pick { margin-top: auto; padding-top: .1in; }
+.tf-pick { background: var(--sky-soft); border-radius: 10px; padding: .07in .12in; font-size: 9pt; line-height: 1.5; color: var(--night); margin-top: .1in; }
+.tf-pick b { display: inline-block; min-width: .7in; color: var(--sky); font-weight: 700; }

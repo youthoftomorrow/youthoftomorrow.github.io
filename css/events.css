@@ -134,3 +134,4 @@
 .tg .swim-perks li { border-color: rgba(224,110,0,.3); }
 .tg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
 @media (max-width: 860px) { .tg { grid-template-columns: 1fr; } .tg-photo { min-height: 220px; } }
+.tg-day .tg-pick { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--sky-soft); color: var(--night); font-size: var(--step--1); }
