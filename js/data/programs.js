@@ -12,6 +12,7 @@ window.YOT = window.YOT || {};
 YOT.programs = [
   {
     id: "thanksgiving",
+    active: false, // Held Nov 26–27, 2026; registration closed. Recap on events.html#thanksgiving.
     name: "Thanksgiving programs",
     tagline: "Chess, lectures, Friday prayer and bowling for boys · Nov 26–27",
     accent: "sun",

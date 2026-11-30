@@ -4,6 +4,13 @@
 window.YOT = window.YOT || {};
 
 YOT.photos = [
+  { f: "tg-bowling-1", cat: "play", cap: "Thanksgiving bowling at Colonial Lanes" },
+  { f: "tg-session-2", cat: "learn", cap: "Opioid awareness session for high schoolers" },
+  { f: "tg-chess-1", cat: "learn", cap: "Thanksgiving chess tournament" },
+  { f: "tg-food", cat: "community", cap: "Food and snacks at the chess tournament" },
+  { f: "riva-ribbon-1", cat: "community", cap: "Ribbon cutting at the RIVA Center" },
+  { f: "tg-session-1", cat: "learn", cap: "Dr. Haitham Osman and Lima Makawi on drug prevention" },
+  { f: "tg-bowling-3", cat: "play", cap: "About 30 boys on the lanes" },
   { f: "img_1804", cat: "play", cap: "Squad photo at the trampoline park" },
   { f: "chess-kids", cat: "learn", cap: "Chess night — every move counts" },
   { f: "ramadan", cat: "faith", cap: "Ramadan Mubarak from the Youth of Tomorrow crew" },

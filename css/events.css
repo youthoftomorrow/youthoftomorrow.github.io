@@ -117,21 +117,23 @@
 .swim-perks li { background: var(--paper); border: 1px solid rgba(0,127,201,.25); color: var(--night); font-weight: 600; font-size: var(--step--1); padding: 7px 14px 7px 32px; border-radius: 999px; position: relative; }
 .swim-perks li::before { content: ""; position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%230A1A2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
 
-/* Thanksgiving programs */
-.tg { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(24px, 4vw, 48px); align-items: stretch;
-  background: linear-gradient(135deg, #FFF6EB, #FFE2BD); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 36px); margin-bottom: clamp(40px, 6vw, 72px); }
-.tg-photo { border-radius: 22px; min-height: 320px; background: center / cover no-repeat; box-shadow: 0 24px 50px -24px rgba(120, 60, 0, .55); }
-.tg-copy h2 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "wdth" 78; color: var(--sun-deep); margin-bottom: .2em; }
-.tg-lede { font-size: var(--step-1); line-height: 1.45; max-width: 44ch; }
-.tg-days { display: grid; gap: 12px; margin-top: 1.2em; }
-.tg-day { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; background: var(--paper); border-radius: 16px; padding: 14px 16px; }
-.tg-date { margin: 0; width: 64px; text-align: center; background: var(--night); color: #fff; border-radius: 12px; padding: 8px 4px; }
-.tg-date b { display: block; font: 800 1.15rem/1 var(--display); color: var(--gold); }
-.tg-day .tg-date span { display: block; font-size: .8rem; margin-top: 4px; color: #fff; }
-.tg-day h3 { font-size: var(--step-1); font-weight: 750; margin-bottom: 4px; }
-.tg-day p { margin: 0 0 4px; color: var(--ink-soft); font-size: var(--step--1); }
-.tg-place { font-weight: 600; }
-.tg .swim-perks li { border-color: rgba(224,110,0,.3); }
-.tg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
-@media (max-width: 860px) { .tg { grid-template-columns: 1fr; } .tg-photo { min-height: 220px; } }
-.tg-day .tg-pick { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--sky-soft); color: var(--night); font-size: var(--step--1); }
+/* Thanksgiving weekend recap (Nov 2026) */
+.tgr { background: linear-gradient(135deg, #FFF6EB, #FFE2BD); border-radius: var(--radius-lg); padding: clamp(20px, 3.5vw, 44px); }
+.tgr-head h2 { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.03em; color: var(--sun-deep); }
+.tgr-head p { max-width: 62ch; }
+.tgr-stats { list-style: none; padding: 0; margin: 1.2em 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tgr-stats li { background: var(--paper); border-radius: 14px; padding: 10px 16px; font-size: var(--step--1); color: var(--ink-soft); display: flex; align-items: baseline; gap: 8px; }
+.tgr-stats b { font: 800 var(--step-2)/1 var(--display); color: var(--night); }
+.tgr-part { display: grid; grid-template-columns: 1fr minmax(280px, 500px); gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: clamp(24px, 3.5vw, 40px); padding-top: clamp(24px, 3.5vw, 40px); border-top: 2px solid rgba(224,110,0,.18); }
+.tgr-when { margin: 0 0 .4em; color: var(--sky) !important; font-weight: 700; font-size: var(--step--1); }
+.tgr-part h3 { font-size: var(--step-2); font-weight: 750; margin-bottom: .4em; }
+.tgr-list { margin: .6em 0 0; padding-left: 1.2em; color: var(--ink-soft); display: grid; gap: 4px; }
+.tgr-list li::marker { color: var(--sun); }
+.tgr-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tgr-photos .flyer { max-width: none; aspect-ratio: 3 / 4; object-fit: cover; cursor: zoom-in; }
+.tgr-photos.land, .tgr-photos.quad { grid-template-columns: 1fr 1fr; }
+.tgr-copy p + p { margin-top: .7em; }
+.tgr-photos.land .flyer { aspect-ratio: 4 / 3; }
+.tgr-photos.land .flyer:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.tgr-photos .flyer:hover { transform: scale(1.03); }
+@media (max-width: 860px) { .tgr-part { grid-template-columns: 1fr; } }
