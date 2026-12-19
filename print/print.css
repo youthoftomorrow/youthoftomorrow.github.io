@@ -289,3 +289,77 @@ html[lang="ar"] .tf-who { font-family: "Tajawal", sans-serif; font-weight: 800; 
 .tf-pick { margin-top: auto; padding-top: .1in; }
 .tf-pick { background: var(--sky-soft); border-radius: 10px; padding: .07in .12in; font-size: 9pt; line-height: 1.5; color: var(--night); margin-top: .1in; }
 .tf-pick b { display: inline-block; min-width: .7in; color: var(--sky); font-weight: 700; }
+
+/* ================= FAMILY FUN DAY FLYER (8.5 × 11 in) ================= */
+.ffd { page: flyer; width: 8.5in; height: 11in; overflow: hidden; background: #FFF9F1; display: flex; flex-direction: column; }
+.ffd-hero { position: relative; flex: none; overflow: hidden; color: #fff; padding: .32in .45in .3in;
+  background: radial-gradient(circle at 88% 18%, rgba(255,200,69,.35), transparent 34%), linear-gradient(135deg, #0F3A66 0%, #0A1A2F 70%); }
+.ffd-hero::before, .ffd-hero::after { content: ""; position: absolute; border-radius: 50%; }
+.ffd-hero::before { width: 2.6in; height: 2.6in; inset-inline-end: -.7in; bottom: -1.3in; background: var(--sun); opacity: .9; }
+.ffd-hero::after { width: 1.1in; height: 1.1in; inset-inline-end: 1.7in; top: -.45in; background: var(--sky); opacity: .55; }
+.ffd-hero .copy { position: relative; z-index: 1; max-width: 5.2in; }
+.ffd-hero .kicker { font: 700 11pt/1 var(--body); color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin: .14in 0 .05in; }
+html[lang="ar"] .ffd-hero .kicker { letter-spacing: 0; font-size: 13pt; }
+.ffd-hero h2 { font-size: 40pt; font-weight: 800; }
+html[lang="ar"] .ffd-hero h2 { font-size: 38pt; }
+.ffd-hero .sub { font: 700 15pt/1.2 var(--display); color: var(--gold); margin-top: .02in; }
+.ffd-hero .sub[lang="en"] { font-family: "Bricolage Grotesque", "Figtree", sans-serif; }
+.ffd-hero .sub[lang="ar"] { font-family: "Reem Kufi", "Tajawal", sans-serif; }
+.ffd-hero p.lede { font-size: 11.5pt; color: #E3ECF6; margin-top: .1in; }
+.ffd-date { position: absolute; z-index: 1; inset-inline-end: .5in; top: .42in; width: 1.55in; height: 1.55in; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--gold), var(--sun) 75%); color: var(--night); display: grid; place-items: center; text-align: center;
+  box-shadow: 0 0 0 9px rgba(255,200,69,.25); }
+.ffd-date span { display: block; font: 800 11pt/1.1 var(--body); }
+.ffd-date b { display: block; font: 800 34pt/1 var(--display); }
+html[lang="ar"] .ffd-date b { font-family: "Tajawal", sans-serif; }
+.ffd-info { display: grid; grid-template-columns: 1fr 1.35fr; gap: .14in; margin: .2in .45in 0; }
+.ffd-info > div { background: #fff; border-radius: 14px; padding: .12in .16in; border-inline-start: 5px solid var(--sky); }
+.ffd-info > div + div { border-inline-start-color: var(--sun); }
+.ffd-info small { display: block; font: 700 8.5pt/1.2 var(--body); color: var(--sky); text-transform: uppercase; letter-spacing: .06em; }
+html[lang="ar"] .ffd-info small { text-transform: none; letter-spacing: 0; font-size: 9.5pt; }
+.ffd-info > div + div small { color: var(--sun-deep); }
+.ffd-info b { display: block; font: 700 12.5pt/1.3 var(--display); color: var(--night); }
+.ffd-info p { font-size: 9.5pt; color: var(--ink-soft); }
+.ffd-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .12in; padding: .18in .45in 0; }
+.ffd-act { background: #fff; border-radius: 14px; padding: .13in .15in; border: 1.5px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: .1in; align-items: start; }
+.ffd-act i { width: .46in; height: .46in; border-radius: 12px; display: grid; place-items: center; background: var(--sky-soft); color: var(--sky); }
+.ffd-act:nth-child(even) i { background: #FFEBD2; color: var(--sun-deep); }
+.ffd-act i svg { width: .3in; height: .3in; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ffd-act h3 { font-size: 12pt; color: var(--night); }
+.ffd-act p { font-size: 9pt; color: var(--ink-soft); line-height: 1.4; margin-top: 2px; }
+.ffd-act.talk { grid-column: 1 / -1; background: var(--night); border-color: var(--night); grid-template-columns: auto 1fr auto; align-items: center; }
+.ffd-act.talk i { background: var(--gold); color: var(--night); width: .6in; height: .6in; }
+.ffd-act.talk i svg { width: .38in; height: .38in; }
+.ffd-act.talk h3 { color: #fff; font-size: 13.5pt; }
+.ffd-act.talk p { color: #C8D8EA; font-size: 9.5pt; }
+.ffd-act.talk .by { display: block; color: var(--gold); font-weight: 700; font-size: 10pt; margin-top: 3px; }
+.ffd-act.talk ul { list-style: none; display: grid; gap: 3px; font-size: 9pt; color: #E3ECF6; border-inline-start: 2px solid rgba(255,200,69,.45); padding-inline-start: .14in; max-width: 2.6in; }
+.ffd-act.talk li::before { content: "• "; color: var(--gold); }
+.ffd-reg { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: .16in; align-items: center; margin: .2in .45in 0; background: #fff; border-radius: 16px; padding: .14in .2in; border: 2px dashed rgba(224,110,0,.45); }
+.ffd-reg .qr { width: .95in; }
+.ffd-reg b { display: block; font: 700 12.5pt/1.25 var(--display); color: var(--night); }
+.ffd-reg p { font-size: 9pt; color: var(--ink-soft); line-height: 1.4; }
+.ffd .fl-foot { margin-top: auto; grid-template-columns: 1fr 1fr 1.1fr; }
+/* Family Fun Day: tighter spacing so the footer fits on the page */
+.ffd .fl-head { padding: .22in .45in; }
+.ffd-hero { padding: .24in .45in .22in; }
+.ffd-hero .copy { max-width: 5.6in; }
+html[dir="rtl"] .ffd-hero .sub[lang="en"] { text-align: right; }
+.ffd-info { margin-top: .15in; }
+.ffd-acts { padding-top: .12in; gap: .1in; }
+.ffd-act { padding: .1in .14in; }
+.ffd-reg { margin-top: .14in; padding: .1in .2in; }
+.ffd-reg .qr { width: .85in; }
+.ffd-info { margin-top: .2in; }
+.ffd-acts { padding-top: .17in; }
+.ffd-reg { margin-top: .19in; }
+.ffd .fl-foot { grid-template-columns: repeat(3, 1fr) 1.05fr; gap: .16in; }
+.contact-card.gen { border-top-color: var(--sun); }
+/* Swimming and About flyers: three contact cards, two per row, so the footer keeps its height */
+.flyer .fl-foot, .gflyer .fl-foot { grid-template-columns: auto 2.1fr 1fr; gap: .18in; }
+.flyer .fl-foot .contacts, .gflyer .fl-foot .contacts { grid-template-columns: 1fr 1fr; }
+.flyer .contact-card span, .gflyer .contact-card span { font-size: 8pt; }
+.flyer { grid-template-rows: auto 3.25in 1fr auto auto; }
+.gf-hero { height: 1.95in; }
+.flyer .fl-foot, .gflyer .fl-foot { grid-template-columns: auto 2.6fr 1fr; }
+.flyer .contact-card span, .gflyer .contact-card span { font-size: 7.6pt; white-space: nowrap; }

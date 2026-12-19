@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=20261206">
-  <link rel="stylesheet" href="css/join.css?v=20261206">
+  <link rel="stylesheet" href="css/base.css?v=20261220">
+  <link rel="stylesheet" href="css/join.css?v=20261220">
 </head>
 <body data-page="join">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,11 +32,17 @@
           <h2 id="join-title">Come be part of tomorrow.</h2>
           <p>Pick the option that fits you. We'll reach out before the next event.</p>
           <div class="paths" role="tablist" aria-label="How do you want to get involved?">
+            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Family Fun Day – family">
+              <strong>Family Fun Day: register your family <em class="path-badge">Open now</em></strong><span>Sun, Dec 20, 2–9 pm at Mamma House. Chess, ping pong, Ludo, a stress-management talk and a kids' corner.</span><span lang="ar" dir="rtl" class="path-ar">تسجيل الأسر في اليوم العائلي الترفيهي</span>
+            </button>
+            <button role="tab" class="path" aria-selected="false" data-role="Family Fun Day – volunteer">
+              <strong>Family Fun Day: volunteer <em class="path-badge">Open now</em></strong><span>Help with setup, the kids' corner, running the games or serving tea.</span><span lang="ar" dir="rtl" class="path-ar">التطوع في اليوم العائلي</span>
+            </button>
             <!-- Thanksgiving programs (Nov 26–27, 2026) are over; registration closed. -->
             <button role="tab" class="path" aria-selected="false" data-role="Thanksgiving programs" hidden>
               <strong>Thanksgiving programs</strong><span>Chess and a lecture on Thu 11/26; Friday prayer, bowling and a lecture on Fri 11/27. Boys 12–18.</span>
             </button>
-            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Swimming registration">
+            <button role="tab" class="path" aria-selected="false" data-role="Swimming registration">
               <strong>Register for swimming <em class="path-badge">Open now</em></strong><span>Swim lessons with the Iowa City Eels for boys and girls ages 10–18.</span>
             </button>
             <!-- PAUSED options: remove "hidden" from a button below to bring it back. -->
@@ -59,20 +65,46 @@
           </div>
         </div>
         <form class="join-form" id="join-form" novalidate>
-          <h3 id="form-title">Register for swimming</h3>
-          <input type="hidden" name="role" id="role" value="Swimming registration">
+          <h3 id="form-title">Register your family for Family Fun Day</h3>
+          <input type="hidden" name="role" id="role" value="Family Fun Day – family">
           <!-- Spam trap: real people never see or fill this field -->
           <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
 
           <p class="form-note" data-for="tg">Boys only, ages 12–18. A parent or guardian should fill this in. Food is served both days; transportation is the parents' responsibility. Thu: drop off at the RIVA Center, pick up at the Iowa City Mosque at 8 pm. Fri: drop off at Mamma House, pick up at the Iowa City Mosque after the Isha lecture. See <a href="events.html#thanksgiving">times and places</a>.</p>
+          <p class="form-note" data-for="fam">Sunday, Dec 20, 2:00–9:00 pm at Mamma House Center, 2650 Mormon Trek Blvd. One sign-up per family. Each family brings a dish for the shared meal; we provide tea. See <a href="events.html#family-day">the full program</a>.</p>
+          <p class="form-note" data-for="famvol">Sunday, Dec 20, 2:00–9:00 pm at Mamma House Center. Thank you for helping! We'll contact you before Sunday.</p>
           <p class="form-note" data-for="swim">With the Iowa City Eels swim club. A parent or guardian should fill this in. See <a href="events.html#swimming">groups, fees and requirements</a>.</p>
 
           <!-- data-swim / data-tg: the label text shown when that option is picked -->
-          <label><span data-swim="Swimmer's full name" data-tg="Youth's full name">Full name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-swim="Swimmer's full name" data-tg="Youth's full name" data-fam="Parent's full name">Full name</span><input name="name" autocomplete="name" required></label>
           <div class="row">
             <label><span data-swim="Parent's email" data-tg="Parent's email">Email</span><input name="email" type="email" autocomplete="email" required></label>
             <label><span data-swim="Parent's phone" data-tg="Parent's phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
           </div>
+
+          <div class="row" data-for="fam">
+            <label>Adults coming<input name="fam_adults" type="number" min="1" max="20" value="2" inputmode="numeric" required></label>
+            <label>Kids coming<input name="fam_kids" type="number" min="0" max="20" value="0" inputmode="numeric" required></label>
+          </div>
+          <label data-for="fam"><span>Kids' ages <span class="opt">(optional)</span></span><input name="fam_ages" placeholder="e.g. 6, 11, 15"></label>
+          <fieldset class="interests" data-for="fam">
+            <legend>Who will join what? <span class="opt">(pick any)</span></legend>
+            <label><input type="checkbox" name="fam_acts" value="Chess">Chess (youth competitions, friendly adult games)</label>
+            <label><input type="checkbox" name="fam_acts" value="Ping pong (dads)">Ping pong (dads)</label>
+            <label><input type="checkbox" name="fam_acts" value="Ludo (moms)">Ludo tournament (moms)</label>
+            <label><input type="checkbox" name="fam_acts" value="Stress management talk">Stress management talk and discussion</label>
+            <label><input type="checkbox" name="fam_acts" value="Kids' corner">Kids' corner (games and coloring)</label>
+          </fieldset>
+          <label data-for="fam"><span>Dish your family will bring <span class="opt">(optional)</span></span><input name="fam_dish" placeholder="e.g. rice, salad, dessert"></label>
+
+          <fieldset class="interests" data-for="famvol" id="famvol-help">
+            <legend>How can you help? <span class="opt">(pick one or more)</span></legend>
+            <label><input type="checkbox" name="fam_help" value="Setup and cleanup">Setup and cleanup</label>
+            <label><input type="checkbox" name="fam_help" value="Kids' corner">Kids' corner (games and coloring)</label>
+            <label><input type="checkbox" name="fam_help" value="Running the games">Running the games (chess, ping pong, Ludo)</label>
+            <label><input type="checkbox" name="fam_help" value="Serving food and tea">Serving food and tea</label>
+            <label><input type="checkbox" name="fam_help" value="Photos">Taking photos</label>
+          </fieldset>
 
           <p class="form-note" data-for="youthvol">We keep track of your hours and give you a signed certificate you can use for high school service hours and college applications.</p>
 
@@ -186,9 +218,9 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="js/data/programs.js?v=20261206"></script>
-  <script src="js/data/ideas.js?v=20261206"></script>
-  <script src="js/site.js?v=20261206"></script>
-  <script src="js/join.js?v=20261206"></script>
+  <script src="js/data/programs.js?v=20261220"></script>
+  <script src="js/data/ideas.js?v=20261220"></script>
+  <script src="js/site.js?v=20261220"></script>
+  <script src="js/join.js?v=20261220"></script>
 </body>
 </html>

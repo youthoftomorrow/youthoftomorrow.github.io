@@ -137,3 +137,25 @@
 .tgr-photos.land .flyer:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .tgr-photos .flyer:hover { transform: scale(1.03); }
 @media (max-width: 860px) { .tgr-part { grid-template-columns: 1fr; } }
+
+/* Family Fun Day (Dec 2026): registration open */
+.fam-open { background: linear-gradient(135deg, #FFF6EB, #FFE2BD); margin-bottom: clamp(40px, 6vw, 72px); align-items: start; }
+.fam-flyers { display: grid; gap: 14px; }
+.fam-flyers .flyer { cursor: zoom-in; aspect-ratio: 8.5 / 11; max-width: none; }
+.fam-flyers .flyer + .flyer { width: 62%; justify-self: end; margin-top: -28%; transform: rotate(3deg); }
+.fam-flyers .flyer + .flyer:hover { transform: rotate(0) scale(1.03); }
+.fam-open .swim-copy h2 { color: var(--sun-deep); margin-bottom: .1em; }
+.fam-ar { text-align: left; font: 700 var(--step-1)/1.4 "Reem Kufi", sans-serif; color: var(--night); margin-bottom: .6em; }
+.swim-copy > p.fam-ar { font-size: var(--step-1); }
+.fam-facts { margin: 1.1em 0 0; display: grid; gap: 8px; max-width: 60ch; }
+.fam-facts div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; font-size: var(--step--1); padding-top: 8px; border-top: 1px solid rgba(224,110,0,.25); }
+.fam-facts dt { color: var(--sun-deep); font-weight: 700; }
+.fam-facts dd { margin: 0; }
+.fam-facts a { color: inherit; text-decoration-color: var(--sun); text-underline-offset: 3px; }
+.fam-acts { list-style: none; padding: 0; margin: 1.2em 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+.fam-acts li { background: var(--paper); border-radius: 14px; padding: 10px 14px; font-size: var(--step--1); color: var(--ink-soft); }
+.fam-acts li.wide { grid-column: 1 / -1; background: var(--night); color: #C8D8EA; }
+.fam-acts b { display: block; color: var(--night); font-size: var(--step-0); }
+.fam-acts li.wide b { color: var(--gold); }
+.tg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
+@media (max-width: 760px) { .fam-flyers { max-width: 340px; } }

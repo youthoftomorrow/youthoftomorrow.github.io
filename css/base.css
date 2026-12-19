@@ -235,6 +235,8 @@ a { color: inherit; }
 .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .contact-card { background: var(--paper); border-radius: 18px; padding: 20px 22px; border: 2px solid var(--line); border-top: 6px solid var(--sky); }
 .contact-card.contact-girls { border-top-color: #C2408F; }
+.contact-card.contact-general { border-top-color: var(--sun); }
+.contact-general .contact-for { color: var(--sun-deep); }
 .contact-for { margin: 0 0 .5em; font-size: var(--step--1); font-weight: 700; color: var(--sky); }
 .contact-girls .contact-for { color: #C2408F; }
 .contact-card h3 { font-size: var(--step-1); font-weight: 700; }

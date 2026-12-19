@@ -11,6 +11,28 @@ window.YOT = window.YOT || {};
 
 YOT.programs = [
   {
+    id: "family-day",
+    name: "Family Fun Day",
+    tagline: "Chess, ping pong, Ludo and a stress-management talk for Sudanese families · Sun, Dec 20",
+    accent: "sun",
+    photo: "family-day-flyer-en",
+    photos: ["family-day-flyer-ar"],
+    alt: "Family Fun Day flyer",
+    cta: { href: "join.html?role=family-day#signup", label: "Register your family" },
+    about: [
+      "A day that brings Sudanese moms, dads and kids together for fun and friendly games, builds the ties between our families, and shares practical help for handling the stress of everyday life.",
+      "Sunday, December 20, 2026, 2:00–9:00 pm at Mamma House Center, 2650 Mormon Trek Blvd, Iowa City, IA 52240. Registration is open for families and volunteers.",
+    ],
+    looksLike: [
+      "Chess: competitions for youth and friendly games for adults",
+      "Ping pong: matches between the dads",
+      "Ludo for moms: a friendly tournament between the moms",
+      "Talk and group discussion on stress management with Rania Sulieman, Mental Health Specialist: where family stress comes from, practical ways to handle it, how a family can support each member, then an open discussion",
+      "Kids' corner: light games and coloring for kids who aren't in the competitions",
+      "Food: a shared meal that families bring, with tea",
+    ],
+  },
+  {
     id: "thanksgiving",
     active: false, // Held Nov 26–27, 2026; registration closed. Recap on events.html#thanksgiving.
     name: "Thanksgiving programs",

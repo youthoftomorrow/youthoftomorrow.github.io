@@ -3,6 +3,7 @@
 //   photoAlt    → optional description of the picture when it isn't a portrait (e.g. the logo).
 //   bio         → shown when someone presses "Read bio". Leave out if there's no bio yet.
 //   contactFor  → "girls" or "boys" adds a "Contact for …" tag and shows phone and email.
+//   phone       → without contactFor, adds a plain "Contact" tag and shows the phone (email optional).
 window.YOT = window.YOT || {};
 
 YOT.board = {
@@ -56,6 +57,7 @@ YOT.board = {
     {
       name: "Dr. Haitham Osman, MBBS, MPH",
       role: "Board member",
+      phone: "319-471-0143",
       photo: "haitham-osman-portrait.jpg",
       bio: [
         "Dr. Haitham Osman is a physician and public health specialist with more than 15 years of experience in healthcare management, epidemiology and community health.",

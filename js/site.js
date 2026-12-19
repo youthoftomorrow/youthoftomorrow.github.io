@@ -18,6 +18,7 @@ const ORG_MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURICo
 const CONTACTS = [
   { for: "girls", name: "Hanan Ali Yousif", title: "President", phone: "319-471-7171", email: "ali.hanan@yahoo.com" },
   { for: "boys", name: "Nasr Mohammed", title: "Executive Director", phone: "515-512-5795", email: "oshar2008@gmail.com" },
+  { for: "", name: "Dr. Haitham Osman", title: "Board member", phone: "319-471-0143" },
 ];
 
 // Main menu. Icons are 24×24 line drawings, shown only in the phone menu.
@@ -181,13 +182,13 @@ const telHref = (phone) => "tel:+1" + phone.replace(/\D/g, "");
 $$("[data-contacts]").forEach((el) => {
   el.classList.add("contact-cards");
   el.innerHTML = CONTACTS.map(
-    (c) => `<div class="contact-card contact-${c.for}">
-        <p class="contact-for">Contact for ${c.for}</p>
+    (c) => `<div class="contact-card contact-${c.for || "general"}">
+        <p class="contact-for">${c.for ? "Contact for " + c.for : "Contact"}</p>
         <h3>${esc(c.name)}</h3>
         <p class="contact-title">${esc(c.title)}</p>
         <p class="contact-lines">
           <a href="${telHref(c.phone)}">${esc(c.phone)}</a>
-          <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+          ${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}
         </p>
       </div>`
   ).join("");

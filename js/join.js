@@ -1,6 +1,6 @@
 // Get involved page: sign-up form that saves to a Google Sheet.
 // Links can pre-fill the form:
-//   join.html?role=volunteer          → picks "I want to help" (thanksgiving | swimming | youth | youth-volunteer | parent | volunteer)
+//   join.html?role=volunteer          → picks "I want to help" (family-day | family-day-volunteer | thanksgiving | swimming | youth | youth-volunteer | parent | volunteer)
 //   join.html?interest=chess          → ticks a program (ids from js/data/programs.js)
 //   join.html?ideas=drop-in,council   → lists "Coming next" picks in the suggestion box
 // A role whose option is paused (hidden in join.html) is ignored, so the form stays on swimming.
@@ -18,6 +18,8 @@ $("#interests").insertAdjacentHTML(
 
 /* Get involved: role tabs + form */
 const roleTitles = {
+  "Family Fun Day – family": "Register your family for Family Fun Day",
+  "Family Fun Day – volunteer": "Volunteer at Family Fun Day",
   "Thanksgiving programs": "Register for Thanksgiving",
   "Swimming registration": "Register for swimming",
   "Youth member": "Sign up as a youth member",
@@ -43,7 +45,7 @@ const submitBtn = $("button[type=submit]", form);
 
 // Show only the fields that fit the selected role; hidden fields are disabled so they're skipped.
 function syncRoleFields() {
-  const key = { "Thanksgiving programs": "tg", "Swimming registration": "swim", "Youth member": "youth", "Youth volunteer": "youthvol", Parent: "parent", "Volunteer or mentor": "volunteer" }[$("#role").value];
+  const key = { "Family Fun Day – family": "fam", "Family Fun Day – volunteer": "famvol", "Thanksgiving programs": "tg", "Swimming registration": "swim", "Youth member": "youth", "Youth volunteer": "youthvol", Parent: "parent", "Volunteer or mentor": "volunteer" }[$("#role").value];
   $$("[data-for]", form).forEach((el) => {
     const on = el.dataset.for.split(" ").includes(key);
     el.hidden = !on;
@@ -76,12 +78,14 @@ function validate() {
     if (el.type === "checkbox") el.closest("label").setAttribute("aria-invalid", bad);
     if (bad && !first) first = el;
   });
-  // Thanksgiving: at least one day must be picked.
-  const days = $$("[name=tg_days]", form);
-  const noDay = !days[0].disabled && !days.some((d) => d.checked);
-  $("#tg-days").setAttribute("aria-invalid", noDay);
-  // Report whichever problem comes first on the form.
-  if (noDay && (!first || days[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) first = days[0];
+  // Checkbox groups where at least one box must be ticked: Thanksgiving days, Family Fun Day volunteer tasks.
+  [["tg_days", "#tg-days"], ["fam_help", "#famvol-help"]].forEach(([name, box]) => {
+    const boxes = $$(`[name=${name}]`, form);
+    const none = !boxes[0].disabled && !boxes.some((d) => d.checked);
+    $(box).setAttribute("aria-invalid", none);
+    // Report whichever problem comes first on the form.
+    if (none && (!first || boxes[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) first = boxes[0];
+  });
   return first;
 }
 
@@ -92,6 +96,10 @@ form.addEventListener("submit", async (e) => {
     setStatus(
       bad.name === "tg_days"
         ? "Pick at least one day."
+        : bad.name === "fam_help"
+        ? "Pick at least one way you can help."
+        : bad.name === "fam_adults" || bad.name === "fam_kids"
+        ? "Enter how many adults and kids are coming."
         : bad.name === "tg_ok"
         ? "Check the box to give permission as the parent or guardian."
         : bad.name === "age" && $("#role").value === "Thanksgiving programs" && bad.value
@@ -128,6 +136,18 @@ form.addEventListener("submit", async (e) => {
     data.set("guardian_ok", "Parent gave permission");
     ["tg_days", "tg_volunteer", "tg_ok"].forEach((k) => data.delete(k));
   }
+  // Family Fun Day: the head count, activities, dish and volunteer tasks go in existing sheet columns.
+  if (data.get("role") === "Family Fun Day – family") {
+    const ages = data.get("fam_ages") ? ` (ages ${data.get("fam_ages")})` : "";
+    data.set("children", `${data.get("fam_adults")} adults, ${data.get("fam_kids")} kids${ages}`);
+    data.set("interests", "Family Fun Day: " + (data.getAll("fam_acts").join(", ") || "attending"));
+    data.set("help", data.get("fam_dish") ? "Bringing: " + data.get("fam_dish") : "");
+  }
+  if (data.get("role") === "Family Fun Day – volunteer") {
+    data.set("interests", "Family Fun Day volunteer");
+    data.set("help", data.getAll("fam_help").join(", "));
+  }
+  ["fam_adults", "fam_kids", "fam_ages", "fam_acts", "fam_dish", "fam_help"].forEach((k) => data.delete(k));
   data.delete("website");
 
   submitBtn.disabled = true;
@@ -145,7 +165,11 @@ form.addEventListener("submit", async (e) => {
     // The sheet answered but couldn't save: show its reason so it can be fixed.
     if (json.result !== "success") throw new Error(`The sign-up sheet couldn't save this: ${json.error || "unknown error"}`);
     setStatus(
-      data.get("role") === "Thanksgiving programs"
+      data.get("role") === "Family Fun Day – family"
+        ? `Thanks, ${data.get("name").split(" ")[0]}! Your family is registered for Family Fun Day. See you Sunday at Mamma House!`
+        : data.get("role") === "Family Fun Day – volunteer"
+        ? `Thanks, ${data.get("name").split(" ")[0]}! You're signed up to volunteer at Family Fun Day. We'll contact you before Sunday.`
+        : data.get("role") === "Thanksgiving programs"
         ? `Thanks! ${data.get("name").split(" ")[0]} is registered for the Thanksgiving programs. See you there!`
         : data.get("role") === "Swimming registration"
         ? `Thanks! ${data.get("name").split(" ")[0]} is registered for swimming. We'll contact you about the tryout and next steps with the Iowa City Eels.`
@@ -171,7 +195,7 @@ form.addEventListener("submit", async (e) => {
 
 /* Pre-fill from the link */
 const params = new URLSearchParams(location.search);
-const roleParam = { swimming: "Swimming registration", youth: "Youth member", "youth-volunteer": "Youth volunteer", parent: "Parent", volunteer: "Volunteer or mentor" }[params.get("role")];
+const roleParam = { "family-day": "Family Fun Day – family", "family-day-volunteer": "Family Fun Day – volunteer", swimming: "Swimming registration", youth: "Youth member", "youth-volunteer": "Youth volunteer", parent: "Parent", volunteer: "Volunteer or mentor" }[params.get("role")];
 const roleTab = roleParam && $(`.path[data-role="${roleParam}"]`);
 if (roleTab && !roleTab.hidden) roleTab.click();
 

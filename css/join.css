@@ -114,3 +114,4 @@
 .join-form select:focus { outline: none; border-color: var(--sun); }
 .join-form .form-note a { color: var(--gold); }
 .path[hidden] { display: none; }
+.path .path-ar { display: block; font-family: "Reem Kufi", "Tajawal", sans-serif; font-weight: 600; color: var(--sun-deep); margin-top: 2px; }

@@ -19,7 +19,7 @@ function card(m, i, group) {
       <div class="person-text">
         <h4>${YOT.esc(m.name)}</h4>
         <p class="person-role">${YOT.esc(m.role)}</p>
-        ${m.contactFor ? `<p class="person-tag tag-${m.contactFor}">Contact for ${m.contactFor}</p>` : ""}
+        ${m.contactFor ? `<p class="person-tag tag-${m.contactFor}">Contact for ${m.contactFor}</p>` : m.phone ? `<p class="person-tag">Contact</p>` : ""}
         ${m.bio ? `<button class="bio-btn" type="button" data-group="${group}" data-i="${i}">Read bio</button>` : ""}
       </div>
     </li>`;
@@ -46,9 +46,9 @@ function openBio(m, i) {
         ${
           m.phone
             ? `<div class="bio-contact">
-                <strong>Contact for ${m.contactFor}</strong>
+                <strong>${m.contactFor ? "Contact for " + m.contactFor : "Contact"}</strong>
                 <a href="${telLink(m.phone)}">${YOT.esc(m.phone)}</a>
-                <a href="mailto:${YOT.esc(m.email)}">${YOT.esc(m.email)}</a>
+                ${m.email ? `<a href="mailto:${YOT.esc(m.email)}">${YOT.esc(m.email)}</a>` : ""}
               </div>`
             : ""
         }
