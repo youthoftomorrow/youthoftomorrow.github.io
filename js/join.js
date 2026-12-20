@@ -166,9 +166,9 @@ form.addEventListener("submit", async (e) => {
     if (json.result !== "success") throw new Error(`The sign-up sheet couldn't save this: ${json.error || "unknown error"}`);
     setStatus(
       data.get("role") === "Family Fun Day – family"
-        ? `Thanks, ${data.get("name").split(" ")[0]}! Your family is registered for Family Fun Day. See you Sunday at Mamma House!`
+        ? `Thanks, ${data.get("name").split(" ")[0]}! Your family is registered for Family Fun Day. See you Saturday at Mamma House!`
         : data.get("role") === "Family Fun Day – volunteer"
-        ? `Thanks, ${data.get("name").split(" ")[0]}! You're signed up to volunteer at Family Fun Day. We'll contact you before Sunday.`
+        ? `Thanks, ${data.get("name").split(" ")[0]}! You're signed up to volunteer at Family Fun Day. We'll contact you before Saturday.`
         : data.get("role") === "Thanksgiving programs"
         ? `Thanks! ${data.get("name").split(" ")[0]} is registered for the Thanksgiving programs. See you there!`
         : data.get("role") === "Swimming registration"
