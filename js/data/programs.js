@@ -13,7 +13,7 @@ YOT.programs = [
   {
     id: "family-day",
     name: "Family Fun Day",
-    tagline: "Chess, ping pong, Ludo and a stress-management talk for Sudanese families · Sun, Dec 20",
+    tagline: "Chess, ping pong, Ludo and a stress-management talk for Sudanese families · Sun, Dec 27",
     accent: "sun",
     photo: "family-day-flyer-en",
     photos: ["family-day-flyer-ar"],
@@ -21,7 +21,7 @@ YOT.programs = [
     cta: { href: "join.html?role=family-day#signup", label: "Register your family" },
     about: [
       "A day that brings Sudanese moms, dads and kids together for fun and friendly games, builds the ties between our families, and shares practical help for handling the stress of everyday life.",
-      "Sunday, December 20, 2026, 2:00–9:00 pm at Mamma House Center, 2650 Mormon Trek Blvd, Iowa City, IA 52240. Registration is open for families and volunteers.",
+      "Sunday, December 27, 2026, 2:00–9:00 pm at Mamma House Center, 2650 Mormon Trek Blvd, Iowa City, IA 52240. Registration is open for families and volunteers.",
     ],
     looksLike: [
       "Chess: competitions for youth and friendly games for adults",
