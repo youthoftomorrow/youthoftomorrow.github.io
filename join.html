@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=20261229">
-  <link rel="stylesheet" href="css/join.css?v=20261229">
+  <link rel="stylesheet" href="css/base.css?v=20261231">
+  <link rel="stylesheet" href="css/join.css?v=20261231">
 </head>
 <body data-page="join">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,17 +32,18 @@
           <h2 id="join-title">Come be part of tomorrow.</h2>
           <p>Pick the option that fits you. We'll reach out before the next event.</p>
           <div class="paths" role="tablist" aria-label="How do you want to get involved?">
-            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Family Fun Day – family">
-              <strong>Family Fun Day: register your family <em class="path-badge">Open now</em></strong><span>Sat, Dec 26, 2–9 pm at Mamma House. Chess, ping pong, Ludo, a stress-management talk and a kids' corner.</span><span lang="ar" dir="rtl" class="path-ar">تسجيل الأسر في اليوم العائلي الترفيهي</span>
+            <!-- Family Fun Day (Dec 26, 2026) is over; registration closed. -->
+            <button role="tab" class="path" aria-selected="false" data-role="Family Fun Day – family" hidden>
+              <strong>Family Fun Day: register your family</strong><span>Sat, Dec 26, 2–9 pm at Mamma House. Chess, ping pong, Ludo, a stress-management talk and a kids' corner.</span><span lang="ar" dir="rtl" class="path-ar">تسجيل الأسر في اليوم العائلي الترفيهي</span>
             </button>
-            <button role="tab" class="path" aria-selected="false" data-role="Family Fun Day – volunteer">
-              <strong>Family Fun Day: volunteer <em class="path-badge">Open now</em></strong><span>Help with setup, the kids' corner, running the games or serving tea.</span><span lang="ar" dir="rtl" class="path-ar">التطوع في اليوم العائلي</span>
+            <button role="tab" class="path" aria-selected="false" data-role="Family Fun Day – volunteer" hidden>
+              <strong>Family Fun Day: volunteer</strong><span>Help with setup, the kids' corner, running the games or serving tea.</span><span lang="ar" dir="rtl" class="path-ar">التطوع في اليوم العائلي</span>
             </button>
             <!-- Thanksgiving programs (Nov 26–27, 2026) are over; registration closed. -->
             <button role="tab" class="path" aria-selected="false" data-role="Thanksgiving programs" hidden>
               <strong>Thanksgiving programs</strong><span>Chess and a lecture on Thu 11/26; Friday prayer, bowling and a lecture on Fri 11/27. Boys 12–18.</span>
             </button>
-            <button role="tab" class="path" aria-selected="false" data-role="Swimming registration">
+            <button role="tab" class="path path-swim is-on" aria-selected="true" data-role="Swimming registration">
               <strong>Register for swimming <em class="path-badge">Open now</em></strong><span>Swim lessons with the Iowa City Eels for boys and girls ages 10–18.</span>
             </button>
             <!-- PAUSED options: remove "hidden" from a button below to bring it back. -->
@@ -65,8 +66,8 @@
           </div>
         </div>
         <form class="join-form" id="join-form" novalidate>
-          <h3 id="form-title">Register your family for Family Fun Day</h3>
-          <input type="hidden" name="role" id="role" value="Family Fun Day – family">
+          <h3 id="form-title">Register for swimming</h3>
+          <input type="hidden" name="role" id="role" value="Swimming registration">
           <!-- Spam trap: real people never see or fill this field -->
           <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
 
@@ -218,9 +219,9 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="js/data/programs.js?v=20261229"></script>
-  <script src="js/data/ideas.js?v=20261229"></script>
-  <script src="js/site.js?v=20261229"></script>
-  <script src="js/join.js?v=20261229"></script>
+  <script src="js/data/programs.js?v=20261231"></script>
+  <script src="js/data/ideas.js?v=20261231"></script>
+  <script src="js/site.js?v=20261231"></script>
+  <script src="js/join.js?v=20261231"></script>
 </body>
 </html>

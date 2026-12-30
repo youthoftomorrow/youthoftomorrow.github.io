@@ -4,6 +4,12 @@
 window.YOT = window.YOT || {};
 
 YOT.photos = [
+  { f: "funday-chess-1", cat: "learn", cap: "Family Fun Day chess tournament" },
+  { f: "swim-1219-pool", cat: "play", cap: "Winter break swimming" },
+  { f: "funday-gifts", cat: "community", cap: "Gifts for the chess tournament winners" },
+  { f: "swim-1223-billiards", cat: "play", cap: "Billiards on swimming day" },
+  { f: "funday-pingpong", cat: "play", cap: "Ping pong at Family Fun Day" },
+  { f: "swim-1223-pingpong", cat: "play", cap: "Ping pong on swimming day" },
   { f: "tg-bowling-1", cat: "play", cap: "Thanksgiving bowling at Colonial Lanes" },
   { f: "tg-session-2", cat: "learn", cap: "Opioid awareness session for high schoolers" },
   { f: "tg-chess-1", cat: "learn", cap: "Thanksgiving chess tournament" },

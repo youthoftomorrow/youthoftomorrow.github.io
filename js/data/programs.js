@@ -12,6 +12,7 @@ window.YOT = window.YOT || {};
 YOT.programs = [
   {
     id: "family-day",
+    active: false, // Held Dec 26, 2026; registration closed. Recap on events.html#family-day.
     name: "Family Fun Day",
     tagline: "Chess, ping pong, Ludo and a stress-management talk for Sudanese families · Sat, Dec 26",
     accent: "sun",
@@ -27,7 +28,7 @@ YOT.programs = [
       "Chess: competitions for youth and friendly games for adults",
       "Ping pong: matches between the dads",
       "Ludo for moms: a friendly tournament between the moms",
-      "Talk and group discussion on stress management with Rania Sulieman, Mental Health Specialist: where family stress comes from, practical ways to handle it, how a family can support each member, then an open discussion",
+      "Talk and group discussion on stress management: where family stress comes from, practical ways to handle it, how a family can support each member, then an open discussion",
       "Kids' corner: light games and coloring for kids who aren't in the competitions",
       "Food: a shared meal that families bring, with tea",
     ],
