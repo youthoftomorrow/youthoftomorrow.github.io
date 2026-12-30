@@ -29,6 +29,7 @@ const NAV = [
   { key: "videos", href: "videos.html", label: "Videos", icon: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>' },
   { key: "moments", href: "moments.html", label: "Moments", icon: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8.5 8"/>' },
   { key: "events", href: "events.html", label: "Events", icon: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>' },
+  { key: "maseed", href: "https://youthoftomorrow.github.io/maseed/app.html", label: "MASEED", icon: '<path d="M4 20V12h16v8zM6 12c0-4 6-5 6-8 0 3 6 4 6 8M12 20v-3"/>' },
   { key: "donate", href: "donate.html", label: "Donate", icon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>' },
   { key: "contact", href: "contact.html", label: "Contact", icon: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>' },
 ];
@@ -85,6 +86,7 @@ function footerHTML() {
           <li><a href="about.html#mission">Mission &amp; vision</a></li>
           <li><a href="about.html#president-message">President's message</a></li>
           <li><a href="partners.html">Partners</a></li>
+          <li><a href="https://youthoftomorrow.github.io/maseed/app.html">MASEED: prayer times &amp; Quran</a></li>
           <li><a href="videos.html">Videos</a></li>
           <li><a href="moments.html">Photo moments</a></li>
           <li><a href="events.html">Events</a></li>

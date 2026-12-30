@@ -192,7 +192,7 @@ a { color: inherit; }
 [data-full] { cursor: zoom-in; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1199px) {
   .menu-btn { display: block; }
   .nav {
     position: fixed; inset: var(--header-h) 0 auto 0; max-height: calc(100svh - var(--header-h)); overflow-y: auto;

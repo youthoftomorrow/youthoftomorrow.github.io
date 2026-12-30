@@ -74,6 +74,17 @@
 .intro-copy p { color: var(--ink-soft); max-width: 54ch; }
 .intro-copy .actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 1.6em; }
 
+/* MASEED app */
+.maseed-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.maseed-phones { position: relative; justify-self: center; width: min(400px, 100%); padding-bottom: 20px; }
+.maseed-phones img { width: 56%; height: auto; border: 6px solid var(--night); border-radius: 34px; box-shadow: 0 26px 50px -22px rgba(10, 26, 47, .6); }
+.maseed-phones img:first-child { position: absolute; left: 0; top: 40px; transform: rotate(-5deg); }
+.maseed-phones img:last-child { position: relative; margin-left: auto; }
+.maseed-ar { font: 700 var(--step-2)/1.3 var(--arabic); color: var(--sun-deep); text-align: left; margin-bottom: .2em; }
+.maseed-copy h2 { max-width: 15ch; margin-bottom: .5em; }
+.maseed-copy p:not(.maseed-ar) { color: var(--ink-soft); max-width: 54ch; }
+.maseed-copy .actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 1.6em; }
+
 /* Program cards */
 .home-programs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
 .program-cards { list-style: none; padding: 0; margin: clamp(32px, 5vw, 52px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
@@ -113,7 +124,7 @@
 .moments-strip button:nth-child(even) { margin-top: 28px; }
 
 @media (max-width: 960px) {
-  .hero-grid, .intro-grid { grid-template-columns: 1fr; }
+  .hero-grid, .intro-grid, .maseed-grid { grid-template-columns: 1fr; }
   .pile { justify-self: center; max-width: 480px; margin-top: 8px; }
   .pile-hint { position: static; justify-self: center; margin-top: 8px; }
   .pillar-row { grid-template-columns: repeat(2, 1fr); }
